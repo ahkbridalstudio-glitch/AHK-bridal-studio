@@ -54,6 +54,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
   }, []);
 
   const formatAmount = (pkr: number, usd: number) => {
+    if (!pkr && !usd) return 'Not set';
     if (currency === 'USD') return `$${usd.toLocaleString()}`;
     return `PKR ${pkr.toLocaleString()}`;
   };
@@ -84,11 +85,11 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
 
     let matchesStock = true;
     if (stockFilter === 'Low') {
-      matchesStock = prod.stock > 0 && prod.stock <= prod.lowStockThreshold;
+      matchesStock = prod.status !== 'Draft' && prod.stock > 0 && prod.stock <= prod.lowStockThreshold;
     } else if (stockFilter === 'OutOfStock') {
-      matchesStock = prod.stock === 0;
+      matchesStock = prod.status !== 'Draft' && prod.stock === 0;
     } else if (stockFilter === 'InStock') {
-      matchesStock = prod.stock > prod.lowStockThreshold;
+      matchesStock = prod.status !== 'Draft' && prod.stock > prod.lowStockThreshold;
     }
 
     return matchesSearch && matchesCollection && matchesStyle && matchesStock;
@@ -242,8 +243,9 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                   </tr>
                 ) : (
                   filteredProducts.map((prod) => {
-                    const isLow = prod.stock <= prod.lowStockThreshold && prod.stock > 0;
-                    const isOut = prod.stock === 0;
+                    const isDraft = prod.status === 'Draft';
+                    const isLow = !isDraft && prod.stock <= prod.lowStockThreshold && prod.stock > 0;
+                    const isOut = !isDraft && prod.stock === 0;
 
                     return (
                       <tr
@@ -262,6 +264,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                             <div>
                               <div className="font-serif font-bold text-white group-hover:text-[#E5C378] transition-colors">
                                 {prod.name}
+                                {isDraft && <span className="ml-2 rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-mono font-normal text-amber-300">DRAFT</span>}
                               </div>
                               <div className="text-[10px] text-stone-400 line-clamp-1 max-w-xs mt-0.5">
                                 {prod.silhouette}
@@ -317,7 +320,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => onUpdateStock(prod.id, prod.stock - 1)}
-                              disabled={prod.stock <= 0}
+                              disabled={isDraft || prod.stock <= 0}
                               className="w-6 h-6 rounded bg-[#251C27] hover:bg-[#7A0C1E] text-stone-300 hover:text-white disabled:opacity-30 flex items-center justify-center font-mono font-bold text-xs transition-colors"
                             >
                               -
@@ -332,12 +335,13 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                                   : 'bg-[#251C27] text-white'
                               }`}
                             >
-                              {prod.stock}
+                              {isDraft ? '—' : prod.stock}
                             </span>
 
                             <button
                               onClick={() => onUpdateStock(prod.id, prod.stock + 1)}
-                              className="w-6 h-6 rounded bg-[#251C27] hover:bg-[#7A0C1E] text-stone-300 hover:text-white flex items-center justify-center font-mono font-bold text-xs transition-colors"
+                              disabled={isDraft}
+                              className="w-6 h-6 rounded bg-[#251C27] hover:bg-[#7A0C1E] text-stone-300 hover:text-white disabled:opacity-30 flex items-center justify-center font-mono font-bold text-xs transition-colors"
                             >
                               +
                             </button>
@@ -405,8 +409,9 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
       {viewMode === 'grid' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProducts.map((prod) => {
-            const isLow = prod.stock <= prod.lowStockThreshold && prod.stock > 0;
-            const isOut = prod.stock === 0;
+            const isDraft = prod.status === 'Draft';
+            const isLow = !isDraft && prod.stock <= prod.lowStockThreshold && prod.stock > 0;
+            const isOut = !isDraft && prod.stock === 0;
 
             return (
               <div
@@ -440,7 +445,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                             : 'bg-emerald-900/90 text-emerald-200 border border-emerald-500/40'
                         }`}
                       >
-                        {prod.stock} in Studio
+                        {isDraft ? 'Draft · stock not set' : String(prod.stock) + ' in Studio'}
                       </span>
                     </div>
                   </div>
@@ -449,7 +454,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                   <div className="p-5">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h4 className="font-serif font-bold text-white text-base">{prod.name}</h4>
+                        <h4 className="font-serif font-bold text-white text-base">{prod.name}{isDraft && <span className="ml-2 rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-mono font-normal text-amber-300">DRAFT</span>}</h4>
                         {prod.urduName && (
                           <div className="text-xs font-serif text-[#C5A059] mt-0.5">
                             {prod.urduName}
@@ -485,9 +490,9 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                       </div>
                       <div className="text-right font-mono text-[11px] text-stone-400">
                         <div className="text-[#C5A059] font-bold">
-                          {(prod.availableSizes && prod.availableSizes.length > 0 ? prod.availableSizes : ['S', 'M', 'L', 'XL']).join(' · ')}
+                          {prod.availableSizes?.length ? prod.availableSizes.join(' · ') : isDraft ? 'Sizes not set' : 'S · M · L · XL'}
                         </div>
-                        <span className="text-[10px] text-stone-500 block">{prod.deliveryWeeks || 8} Wks Handcrafted</span>
+                        <span className="text-[10px] text-stone-500 block">{isDraft && !prod.deliveryWeeks ? 'Delivery not set' : String(prod.deliveryWeeks || 8) + ' Wks Handcrafted'}</span>
                       </div>
                     </div>
                   </div>
@@ -498,17 +503,18 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => onUpdateStock(prod.id, prod.stock - 1)}
-                      disabled={prod.stock <= 0}
+                      disabled={isDraft || prod.stock <= 0}
                       className="w-7 h-7 rounded bg-[#281F2A] hover:bg-[#7A0C1E] text-stone-200 disabled:opacity-30 flex items-center justify-center font-mono text-xs"
                     >
                       -
                     </button>
                     <span className="font-mono text-xs text-white px-2 font-bold">
-                      {prod.stock}
+                      {isDraft ? '—' : prod.stock}
                     </span>
                     <button
                       onClick={() => onUpdateStock(prod.id, prod.stock + 1)}
-                      className="w-7 h-7 rounded bg-[#281F2A] hover:bg-[#7A0C1E] text-stone-200 flex items-center justify-center font-mono text-xs"
+                      disabled={isDraft}
+                      className="w-7 h-7 rounded bg-[#281F2A] hover:bg-[#7A0C1E] text-stone-200 disabled:opacity-30 flex items-center justify-center font-mono text-xs"
                     >
                       +
                     </button>

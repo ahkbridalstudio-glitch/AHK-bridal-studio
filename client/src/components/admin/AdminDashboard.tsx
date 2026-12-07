@@ -104,7 +104,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const fetchAllDataFromMongo = async (silent = false) => {
     if (!silent) setIsSyncingDb(true);
     const results = await Promise.allSettled([
-      api.getProducts(), api.getOrders(), api.getInquiries(), api.getCustomers(),
+      api.getProducts({ includeDrafts: 'true' }), api.getOrders(), api.getInquiries(), api.getCustomers(),
       api.getCarouselSlides(), api.getDiscounts(), api.getFeedbacks(), api.checkHealth(),
     ] as const);
     const [prodsRes, ordsRes, inqsRes, custsRes, carouselRes, discountsRes, feedbacksRes, healthRes] = results;

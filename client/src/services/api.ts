@@ -90,6 +90,7 @@ export interface ProductFilters {
   collection?: string;
   styleCategory?: string;
   search?: string;
+  includeDrafts?: 'true';
 }
 
 function productQuery(filters: ProductFilters = {}) {

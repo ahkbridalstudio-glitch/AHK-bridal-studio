@@ -63,7 +63,8 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const [name, setName] = useState(product?.name || '');
   const [urduName, setUrduName] = useState(product?.urduName || '');
   const [sku, setSku] = useState(product?.sku || `AHK-BRD-${Math.floor(10 + Math.random() * 90)}`);
-  const [occasion, setOccasion] = useState<OccasionType>(product?.occasion || 'Barat');
+  const [occasion, setOccasion] = useState<OccasionType>(product ? (product.occasion || 'All') : 'Barat');
+  const [status, setStatus] = useState<AdminProduct['status']>(product?.status || 'Active');
   const [shopCategories, setShopCategories] = useState<ShopCategories>({ collections: [], styles: [] });
   const [collections, setCollections] = useState<string[]>(product?.collections || []);
   const [styleCategory, setStyleCategory] = useState(product?.styleCategory || '');
@@ -77,9 +78,9 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const [fabric, setFabric] = useState(product?.fabric || '');
 
   // Base pricing
-  const defaultBasePkr = product?.originalPricePKR || product?.pricePKR || 750000;
+  const defaultBasePkr = product?.originalPricePKR ?? product?.pricePKR ?? 750000;
   const [basePricePKR, setBasePricePKR] = useState(defaultBasePkr);
-  const [basePriceUSD, setBasePriceUSD] = useState(product?.originalPriceUSD || product?.priceUSD || 2690);
+  const [basePriceUSD, setBasePriceUSD] = useState(product?.originalPriceUSD ?? product?.priceUSD ?? 2690);
 
   // Discount feature
   const [isDiscounted, setIsDiscounted] = useState<boolean>(
@@ -92,15 +93,13 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
   // Size options (according to AHK Bridal Studio Size Guide: S, M, L, XL)
   const [availableSizes, setAvailableSizes] = useState<BridalSize[]>(
-    product?.availableSizes && product.availableSizes.length > 0
-      ? product.availableSizes
-      : ['S', 'M', 'L', 'XL']
+    product ? (product.availableSizes || []) : ['S', 'M', 'L', 'XL']
   );
   const [showSizeGuideModal, setShowSizeGuideModal] = useState(false);
 
   const [stock, setStock] = useState(product?.stock ?? 4);
   const [lowStockThreshold, setLowStockThreshold] = useState(product?.lowStockThreshold ?? 2);
-  const [deliveryWeeks, setDeliveryWeeks] = useState(product?.deliveryWeeks || 10);
+  const [deliveryWeeks, setDeliveryWeeks] = useState(product ? (product.deliveryWeeks ?? 0) : 10);
   const [colorway, setColorway] = useState(product?.colorway || '');
   const [availableColors, setAvailableColors] = useState<string[]>(() => {
     if (Array.isArray(product?.availableColors) && product.availableColors.length > 0) {
@@ -164,7 +163,6 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const toggleSize = (size: BridalSize) => {
     setAvailableSizes((prev) => {
       if (prev.includes(size)) {
-        if (prev.length === 1) return prev; // Keep at least one size
         return prev.filter((s) => s !== size);
       }
       return [...prev, size];
@@ -354,7 +352,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
       discountPricePKR: isDiscounted ? Number(computedDiscountedPKR) : 0,
       discountPriceUSD: isDiscounted ? Number(computedDiscountedUSD) : 0,
       // Size options
-      availableSizes: availableSizes.length > 0 ? availableSizes : ['S', 'M', 'L', 'XL'],
+      availableSizes,
       stock: Number(stock),
       lowStockThreshold: Number(lowStockThreshold),
       image: primaryImage,
@@ -371,7 +369,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
       craftDetails: craftDetails.trim(),
       inclusions,
       deliveryWeeks: Number(deliveryWeeks),
-      status: 'Active',
+      status,
       createdAt: product?.createdAt || new Date().toISOString(),
       totalSold: product?.totalSold ?? 0,
       rating: product?.rating ?? 5.0,
@@ -463,10 +461,21 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                     onChange={(e) => setOccasion(e.target.value as OccasionType)}
                     className="w-full bg-[#1F1721] border border-[#3A2D37] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C5A059]"
                   >
+                    <option value="All">Uncategorized</option>
                     <option value="Barat">Barat Ceremony</option>
                     <option value="Walima">Walima Reception</option>
                     <option value="Mehndi">Mehndi / Mayun</option>
                     <option value="Nikah">Nikah Ceremony</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-mono text-stone-300 mb-1">Product Status</label>
+                  <select value={status} onChange={(e) => setStatus(e.target.value as AdminProduct['status'])}
+                    className="w-full bg-[#1F1721] border border-[#3A2D37] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C5A059]">
+                    <option value="Draft">Draft</option>
+                    <option value="Active">Active</option>
+                    <option value="Archived">Archived</option>
                   </select>
                 </div>
 
@@ -656,10 +665,8 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   </label>
                   <input
                     type="number"
-                    required
-                    min={1000}
                     step={1000}
-                    value={basePricePKR}
+                    value={basePricePKR || ''}
                     onChange={(e) => handleBasePkrChange(Number(e.target.value))}
                     className="w-full bg-[#1F1721] border border-[#3A2D37] rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#C5A059]"
                   />
@@ -669,8 +676,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   <label className="block text-xs font-mono text-stone-300 mb-1">Regular (USD)</label>
                   <input
                     type="number"
-                    required
-                    value={basePriceUSD}
+                    value={basePriceUSD || ''}
                     onChange={(e) => setBasePriceUSD(Number(e.target.value))}
                     className="w-full bg-[#1F1721] border border-[#3A2D37] rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#C5A059]"
                   />
@@ -682,9 +688,8 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   </label>
                   <input
                     type="number"
-                    required
                     min={0}
-                    value={stock}
+                    value={stock || ''}
                     onChange={(e) => setStock(Number(e.target.value))}
                     className="w-full bg-[#1F1721] border border-[#3A2D37] rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#C5A059]"
                   />
@@ -696,7 +701,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   </label>
                   <input
                     type="number"
-                    value={deliveryWeeks}
+                    value={deliveryWeeks || ''}
                     onChange={(e) => setDeliveryWeeks(Number(e.target.value))}
                     className="w-full bg-[#1F1721] border border-[#3A2D37] rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#C5A059]"
                   />

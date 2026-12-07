@@ -144,6 +144,8 @@ app.get('/api/categories', (_req: Request, res: Response) => {
 app.get('/api/products', async (req: Request, res: Response) => {
   try {
     const filter: Record<string, any> = {};
+    const includeDrafts = String(req.query.includeDrafts || '') === 'true';
+    if (!includeDrafts) filter.status = { $nin: ['Draft', 'Archived'] };
     const collection = String(req.query.collection || '');
     const styleCategory = String(req.query.styleCategory || '');
     const search = String(req.query.search || '').trim();
@@ -181,13 +183,14 @@ app.get('/api/products', async (req: Request, res: Response) => {
 
 app.get('/api/products/slug/:slug', async (req: Request, res: Response) => {
   try {
-    let product = await ProductModel.findOne({ slug: req.params.slug }).lean();
+    const visibleStatus = { status: { $nin: ['Draft', 'Archived'] } };
+    let product = await ProductModel.findOne({ slug: req.params.slug, ...visibleStatus }).lean();
     if (!product) {
-      const byId = await ProductModel.findOne({ id: req.params.slug }).lean();
+      const byId = await ProductModel.findOne({ id: req.params.slug, ...visibleStatus }).lean();
       if (byId) product = byId;
     }
     if (!product) {
-      const candidates = await ProductModel.find({}).lean();
+      const candidates = await ProductModel.find(visibleStatus).lean();
       product = candidates.find((candidate) => slugifyProductName(candidate.name) === req.params.slug) || null;
     }
     if (!product) return res.status(404).json({ error: 'Product not found' });
@@ -248,7 +251,7 @@ app.delete('/api/products/:id/reviews/:reviewId', async (req: Request, res: Resp
 
 app.get('/api/products/:id', async (req: Request, res: Response) => {
   try {
-    const product = await ProductModel.findOne({ id: req.params.id });
+    const product = await ProductModel.findOne({ id: req.params.id, status: { $nin: ['Draft', 'Archived'] } });
     if (!product) return res.status(404).json({ error: 'Product not found' });
     res.json(withCurrentSaleStatus(product.toObject()));
   } catch (error: any) {
