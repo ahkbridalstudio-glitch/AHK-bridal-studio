@@ -31,27 +31,27 @@ export const CarouselSlideModal: React.FC<CarouselSlideModalProps> = ({
   const presetImages = [
     {
       label: 'Imperial Crimson Barat Lehnga',
-      url: '/src/assets/images/hero_pakistani_bridal_lehenga_1792071419809.jpg',
+      url: '/src/assets/images/hero_pakistani_bridal_lehenga_1792071419809.webp',
     },
     {
       label: 'Emerald Velvet Shehnai Ensemble',
-      url: '/src/assets/images/bridal_emerald_velvet_lehenga_1792253141443.jpg',
+      url: '/src/assets/images/bridal_emerald_velvet_lehenga_1792253141443.webp',
     },
     {
       label: 'Noor Mahal Walima Gown',
-      url: '/src/assets/images/bridal_walima_gown_1792071422666.jpg',
+      url: '/src/assets/images/bridal_walima_gown_1792071422666.webp',
     },
     {
       label: 'Jashn-e-Bahaar Mehndi Angrakha',
-      url: '/src/assets/images/bridal_mehndi_angrakha_1792071423399.jpg',
+      url: '/src/assets/images/bridal_mehndi_angrakha_1792071423399.webp',
     },
     {
       label: 'Meena Bazaar Ivory Peshwas',
-      url: '/src/assets/images/bridal_nikah_ivory_1792071423461.jpg',
+      url: '/src/assets/images/bridal_nikah_ivory_1792071423461.webp',
     },
     {
       label: 'Macro Zardozi Karigari',
-      url: '/src/assets/images/craftsmanship_zardozi_macro_1792071423140.jpg',
+      url: '/src/assets/images/craftsmanship_zardozi_macro_1792071423140.webp',
     },
   ];
 

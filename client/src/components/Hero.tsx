@@ -73,8 +73,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAtelier, onExploreCollection }
 
               <div className="relative rounded-xl overflow-hidden shadow-2xl bg-[#E8DDD1] aspect-[16/10] sm:aspect-[4/3] lg:aspect-[16/11]">
                 <img
-                  src="/src/assets/images/Unknown-6.png"
+                  src="/src/assets/images/Unknown-6.webp"
                   alt="Pakistani Bride in regal crimson zardozi bridal lehenga at royal palace"
+                  fetchPriority="high"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-700"
                 />

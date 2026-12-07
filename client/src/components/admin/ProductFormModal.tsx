@@ -39,23 +39,23 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const presetImages = [
     {
       label: 'Imperial Barat Crimson Lehnga',
-      url: '/src/assets/images/hero_pakistani_bridal_lehenga_1792071419809.jpg',
+      url: '/src/assets/images/hero_pakistani_bridal_lehenga_1792071419809.webp',
     },
     {
       label: 'Noor Mahal Walima Gown',
-      url: '/src/assets/images/bridal_walima_gown_1792071422666.jpg',
+      url: '/src/assets/images/bridal_walima_gown_1792071422666.webp',
     },
     {
       label: 'Jashn-e-Bahaar Mehndi Angrakha',
-      url: '/src/assets/images/bridal_mehndi_angrakha_1792071423399.jpg',
+      url: '/src/assets/images/bridal_mehndi_angrakha_1792071423399.webp',
     },
     {
       label: 'Meena Bazaar Ivory Nikah Peshwas',
-      url: '/src/assets/images/bridal_nikah_ivory_1792071423461.jpg',
+      url: '/src/assets/images/bridal_nikah_ivory_1792071423461.webp',
     },
     {
       label: 'Macro Zardozi Craftsmanship',
-      url: '/src/assets/images/craftsmanship_zardozi_macro_1792071423140.jpg',
+      url: '/src/assets/images/craftsmanship_zardozi_macro_1792071423140.webp',
     },
   ];
 

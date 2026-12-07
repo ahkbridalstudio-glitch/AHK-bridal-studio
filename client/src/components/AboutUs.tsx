@@ -47,7 +47,7 @@ export const AboutUs: React.FC = () => {
           <div className="lg:col-span-6 relative">
             <div className="relative rounded-2xl overflow-hidden border border-[#C5A059]/40 shadow-xl aspect-[4/3] bg-[#E8DDD1]">
               <img
-                src="/src/assets/images/craftsmanship_zardozi_macro_1792071423140.jpg"
+                src="/src/assets/images/craftsmanship_zardozi_macro_1792071423140.webp"
                 alt="Karigar hand stitching zardozi on wooden kargah frame"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"

@@ -3,12 +3,12 @@ import { Link } from 'react-router-dom';
 import { api, ShopCategory } from '../../services/api';
 
 const images = [
-  '/src/assets/images/bridal_mehndi_angrakha_1792071423399.jpg',
-  '/src/assets/images/bridal_nikah_ivory_1792071423461.jpg',
-  '/src/assets/images/bridal_walima_gown_1792071422666.jpg',
-  '/src/assets/images/bridal_mehndi_angrakha_1792071423399.jpg',
-  '/src/assets/images/bridal_emerald_velvet_lehenga_1792253141443.jpg',
-  '/src/assets/images/hero_pakistani_bridal_lehenga_1792071419809.jpg',
+  '/src/assets/images/bridal_mehndi_angrakha_1792071423399.webp',
+  '/src/assets/images/bridal_nikah_ivory_1792071423461.webp',
+  '/src/assets/images/bridal_walima_gown_1792071422666.webp',
+  '/src/assets/images/bridal_mehndi_angrakha_1792071423399.webp',
+  '/src/assets/images/bridal_emerald_velvet_lehenga_1792253141443.webp',
+  '/src/assets/images/hero_pakistani_bridal_lehenga_1792071419809.webp',
 ];
 const defaults = ['kurta-set','pishwas','maxi','garara','lehenga','sharara'];
 export function ShopByStyle() {
