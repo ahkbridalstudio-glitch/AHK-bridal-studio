@@ -41,7 +41,7 @@ const ProductSchema = new Schema(
     stock: { type: Number, default: 3 },
     lowStockThreshold: { type: Number, default: 2 },
     status: { type: String, enum: ['Active', 'Draft', 'Archived'], default: 'Active' },
-    sku: { type: String, required: true },
+    sku: { type: String, default: '' },
     description: { type: String, default: '' },
     zariType: { type: String, default: 'Real 24k Gold Dabka' },
     historicalOrigin: { type: String, default: 'Mughal Imperial Royal Kargah' },

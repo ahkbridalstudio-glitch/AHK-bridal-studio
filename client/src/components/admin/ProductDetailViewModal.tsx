@@ -50,7 +50,7 @@ export const ProductDetailViewModal: React.FC<ProductDetailViewModalProps> = ({
         <div className="p-5 bg-[#1A141D] border-b border-[#2C222A] flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-[#241A25] text-[#E5C378] border border-[#3E2E40]">
-              {product.sku}
+              {product.sku || 'No code assigned'}
             </span>
             <span className="text-xs font-mono uppercase text-stone-400">
               {product.occasion} Ceremony

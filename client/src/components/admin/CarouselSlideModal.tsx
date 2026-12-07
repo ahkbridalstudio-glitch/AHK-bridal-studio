@@ -383,7 +383,7 @@ export const CarouselSlideModal: React.FC<CarouselSlideModalProps> = ({
                   <option value="">None (Stand-alone Gallery)</option>
                   {products.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.name} ({p.sku})
+                      {p.sku ? `${p.name} (${p.sku})` : p.name}
                     </option>
                   ))}
                 </select>

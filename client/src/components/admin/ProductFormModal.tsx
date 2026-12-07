@@ -62,7 +62,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   // Form states
   const [name, setName] = useState(product?.name || '');
   const [urduName, setUrduName] = useState(product?.urduName || '');
-  const [sku, setSku] = useState(product?.sku || `AHK-BRD-${Math.floor(10 + Math.random() * 90)}`);
+  const [sku, setSku] = useState(product?.sku || '');
   const [occasion, setOccasion] = useState<OccasionType>(product ? (product.occasion || 'All') : 'Barat');
   const [status, setStatus] = useState<AdminProduct['status']>(product?.status || 'Active');
   const [shopCategories, setShopCategories] = useState<ShopCategories>({ collections: [], styles: [] });
@@ -442,12 +442,13 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-mono text-stone-300 mb-1">
-                    SKU / Atelier Code
+                    SKU / Atelier Code <span className="text-stone-500 font-normal">(Optional)</span>
                   </label>
                   <input
                     type="text"
                     value={sku}
                     onChange={(e) => setSku(e.target.value)}
+                    placeholder="Leave blank if not assigned"
                     className="w-full bg-[#1F1721] border border-[#3A2D37] rounded-lg px-3 py-2 text-xs font-mono text-[#E5C378] focus:outline-none focus:border-[#C5A059]"
                   />
                 </div>
